@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2f4a">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<title>Reporte de Fin de Semana – Greenbrier GIMSA</title>
+</head>
+<body>
+<header class="topbar">
+  <div><strong>GREENBRIER GIMSA</strong><span>Reporte de Fin de Semana</span></div>
+  <button id="menuBtn" class="iconbtn">☰</button>
+</header>
+
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <div>
+      <h1>Reporte de Fin de Semana</h1>
+      <p>Captura, edita, genera PDF y comparte tus reportes aun sin Internet.</p>
+    </div>
+    <div class="status"><span id="onlineDot"></span><span id="onlineText">Offline-first</span></div>
+  </div>
+  <div class="grid-actions">
+    <button class="action primary" id="newBtn">＋ Crear nuevo reporte</button>
+    <button class="action" id="historyBtn">▣ Historial de reportes</button>
+    <button class="action" id="backupBtn">⇩ Respaldo / Restauración</button>
+  </div>
+  <div class="stats">
+    <div><b id="statReports">0</b><span>Reportes</span></div>
+    <div><b id="statDrafts">0</b><span>Borradores</span></div>
+  </div>
+</section>
+
+<section id="history" class="view">
+  <div class="sectionhead"><h2>Historial</h2><button class="secondary" id="backHome1">Inicio</button></div>
+  <div class="toolbar">
+    <input id="search" placeholder="Buscar folio, área, equipo, coordinador o descripción…">
+    <select id="filterType"><option value="">Todos los tipos</option><option>Correctivo</option><option>Preventivo</option><option>Predictivo</option><option>Inspección</option><option>Mejora</option><option>Otro</option></select>
+  </div>
+  <div id="reportList" class="reportlist"></div>
+</section>
+
+<section id="editor" class="view">
+  <div class="sectionhead">
+    <h2 id="editorTitle">Nuevo reporte</h2>
+    <div class="row"><button class="secondary" id="backHistory">Historial</button><button class="secondary" id="saveTop">Guardar</button></div>
+  </div>
+  <div id="saveState" class="saveState">Guardado automáticamente ✓</div>
+  <form id="reportForm">
+    <input type="hidden" id="reportId">
+    <div class="card">
+      <h3>Datos generales</h3>
+      <div class="formgrid">
+        <label>Folio<input id="folio" readonly></label>
+        <label>Fecha<input id="reportDate" type="date" required></label>
+        <label>Responsable<input id="responsable"></label>
+        <label>Estado<select id="estado"><option>Borrador</option><option>Finalizado</option></select></label>
+      </div>
+      <label>Observaciones generales<textarea id="observaciones" rows="3"></textarea></label>
+    </div>
+
+    <div class="card">
+      <div class="sectionhead compact"><h3>Actividades de mantenimiento</h3><button type="button" class="primary small" id="addActivity">＋ Agregar actividad</button></div>
+      <div id="activities"></div>
+    </div>
+
+    <div class="card">
+      <div class="sectionhead compact"><h3>Guardia sábado</h3><button type="button" class="small" id="addSat">＋ Agregar persona</button></div>
+      <div id="satList"></div>
+    </div>
+    <div class="card">
+      <div class="sectionhead compact"><h3>Guardia domingo</h3><button type="button" class="small" id="addSun">＋ Agregar persona</button></div>
+      <div id="sunList"></div>
+    </div>
+
+    <div class="bottomActions">
+      <button type="button" class="danger" id="deleteBtn">Eliminar</button>
+      <button type="button" id="duplicateBtn">Copiar como nuevo</button>
+      <button type="button" id="savePdfBtn" class="primary">Guardar y generar PDF</button>
+      <button type="button" id="shareBtn" class="whatsapp">Compartir / WhatsApp</button>
+    </div>
+  </form>
+</section>
+
+<section id="backup" class="view">
+  <div class="sectionhead"><h2>Respaldo</h2><button class="secondary" id="backHome2">Inicio</button></div>
+  <div class="card">
+    <h3>Exportar respaldo</h3><p>Incluye reportes, actividades, personal y fotografías.</p>
+    <button class="primary" id="exportBackup">Crear archivo de respaldo</button>
+  </div>
+  <div class="card">
+    <h3>Restaurar respaldo</h3><p>La restauración valida el archivo antes de modificar los datos actuales.</p>
+    <input type="file" id="backupFile" accept=".json,application/json">
+    <button id="importBackup">Restaurar</button>
+  </div>
+</section>
+</main>
+
+<div id="toast"></div>
+<dialog id="confirmDialog">
+  <h3 id="confirmTitle">Confirmar</h3><p id="confirmText"></p>
+  <div class="dialogActions"><button id="confirmNo">Cancelar</button><button id="confirmYes" class="danger">Confirmar</button></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
